@@ -40,31 +40,12 @@
         </div>
       </div>
 
-      <figure class="tablet">
-        <div class="tablet__screen">
-          <!-- PLACEHOLDER: replace the <svg> and the note below with the real screenshot (16:10):
-               <img src="/assets/img/railflow-hero.webp" width="1920" height="1200"
-                    alt="RailFlow auf dem Tablet: Gleisplan mit belegten Blöcken"> -->
-          <svg viewBox="0 0 640 400" aria-hidden="true" focusable="false">
-            <defs>
-              <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
-                <circle cx="10" cy="10" r="0.8" fill="#26364a"/>
-              </pattern>
-              <path id="rails" d="M150 90H490A90 90 0 0 1 490 270H150A90 90 0 0 1 150 90ZM170 230H470M130 270C150 270 150 230 170 230M510 270C490 270 490 230 470 230"/>
-            </defs>
-            <rect width="640" height="400" fill="url(#dots)"/>
-            <use class="rail" href="#rails"/>
-            <use class="rail rail--core" href="#rails"/>
-            <path class="track track--free" d="M330 90H490A90 90 0 0 1 580 180"/>
-            <path class="track track--accent" d="M190 230H310"/>
-            <path class="track track--amber" d="M240 270H420"/>
-            <rect class="island" x="16" y="16" width="170" height="30" rx="10"/>
-            <rect class="island" x="504" y="16" width="120" height="30" rx="10"/>
-            <circle cx="34" cy="31" r="4" fill="#10b981"/>
-          </svg>
-          <p class="tablet__note">Screenshot der App folgt</p>
-        </div>
-      </figure>
+      <div class="tablet">
+        <img src="/assets/img/railflow-gleisplan-1200.webp"
+             srcset="/assets/img/railflow-gleisplan-1200.webp 1200w, /assets/img/railflow-gleisplan-1920.webp 1920w"
+             sizes="(min-width: 62rem) 35rem, 90vw" width="1920" height="1200"
+             alt="Gleisplan in RailFlow auf dem Tablet: sechs Fahrzeuge stehen oder fahren auf ihren Abschnitten, dazu Weichen und Abstellgleise">
+      </div>
     </section>
 
     <!-- Features -->
@@ -105,6 +86,49 @@
             <p>Volle Kontrolle im eigenen Heimnetz, keine Cloud-Abhängigkeit.</p>
           </li>
         </ul>
+      </div>
+    </section>
+
+    <!-- Screenshots -->
+    <section class="section section--ruled" aria-labelledby="einblicke">
+      <div class="wrap">
+        <h2 id="einblicke">Einblicke in die App</h2>
+        <div class="shots">
+          <figure class="shot">
+            <div class="tablet">
+              <img src="/assets/img/railflow-steuerpult-1200.webp"
+                   srcset="/assets/img/railflow-steuerpult-1200.webp 1200w, /assets/img/railflow-steuerpult-1920.webp 1920w"
+                   sizes="(min-width: 62rem) 46rem, 90vw" width="1920" height="1200" loading="lazy"
+                   alt="Steuerpult mit sechs Fahrzeugen, jeweils mit Fahrregler, Geschwindigkeit in km/h und Funktionstasten">
+            </div>
+            <figcaption>
+              <h3>Alle Loks im Griff</h3>
+              <p>Das Steuerpult zeigt Fahrregler und Funktionen für mehrere Loks nebeneinander.</p>
+            </figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="tablet">
+              <img src="/assets/img/railflow-ziel-1200.webp"
+                   srcset="/assets/img/railflow-ziel-1200.webp 1200w, /assets/img/railflow-ziel-1920.webp 1920w"
+                   sizes="(min-width: 62rem) 46rem, 90vw" width="1920" height="1200" loading="lazy"
+                   alt="Zielauswahl für die BR 118: erreichbare Abschnitte sind im Gleisplan hervorgehoben und daneben als Liste aufgeführt">
+            </div>
+            <figcaption>
+              <h3>Ziel wählen, Zug fährt</h3>
+              <p>RailFlow stellt den Fahrweg, bremst den Zug am Ziel ab und hält ihn vor dem Ende des Halteblocks.</p>
+            </figcaption>
+          </figure>
+          <figure class="shot shot--phone">
+            <div class="tablet">
+              <img src="/assets/img/railflow-handregler-640.webp" width="900" height="2000" loading="lazy"
+                   alt="Handregler auf dem Smartphone: Lok 142 006-6 mit Fahrregler bei 97 km/h und Funktionstasten">
+            </div>
+            <figcaption>
+              <h3>Smartphone als Handregler</h3>
+              <p>Dein Smartphone steuert im selben WLAN über das Tablet mit.</p>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 

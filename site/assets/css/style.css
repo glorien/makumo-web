@@ -54,7 +54,6 @@
   --text-muted: #bfc7d2;      /* onSurfaceVariant */
   --amber: #f9bd22;           /* tertiary */
   --track: #7c8799;           /* unmonitored track */
-  --track-free: #10b981;      /* free route */
 }
 
 /* Shapes of the HUD islands. Page only: on the home page both cards share one shape. */
@@ -361,36 +360,27 @@ svg, img { display: block; max-width: 100%; }
 }
 
 .tablet {
-  margin: 0;
   padding: clamp(0.6rem, 1.6vw, 0.9rem);
   border: 1px solid var(--line-strong);
   border-radius: clamp(14px, 2.4vw, 22px);
   background: var(--surface-raised);
 }
-.tablet__screen {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border-radius: clamp(6px, 1.2vw, 10px);
-  background: var(--bg);
-}
-/* Applies to the placeholder drawing and to the real screenshot later on */
-.tablet__screen > svg,
-.tablet__screen > img {
+.tablet img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  border-radius: clamp(6px, 1.2vw, 10px);
 }
-.tablet__note {
-  position: absolute;
-  inset: auto 0 0;
-  padding: 0.6rem 1rem;
-  border-top: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--text-muted);
-  font-size: 0.875rem;
-  text-align: center;
+
+/* --- RailFlow: screenshots ------------------------------------------------ */
+.shots {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 3.5rem);
+  margin-top: 2.25rem;
 }
+.shot { display: grid; gap: 1.25rem; align-content: start; margin: 0; }
+.shot figcaption { display: grid; gap: 0.4rem; }
+.shot p { max-width: 40rem; color: var(--text-muted); }
+.shot--phone { max-width: 18rem; }
 
 /* --- Product pages: features ---------------------------------------------- */
 .features {
@@ -417,15 +407,6 @@ svg, img { display: block; max-width: 100%; }
 .track--accent { stroke: var(--accent); }
 .track--hems   { stroke: var(--hems); }
 .track--cyan   { stroke: var(--cyan); }
-.track--amber  { stroke: var(--amber); }
-.track--free   { stroke: var(--track-free); }
-
-/* Rails as the app draws them: an outline, made of a wide line and a narrower one on top */
-.rail       { fill: none; stroke: var(--line); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
-.rail--core { stroke: var(--bg); stroke-width: 8; }
-
-/* Floating islands in the corners of the plan */
-.island { fill: var(--surface); stroke: var(--line); }
 
 /* --- RailFlow: YouTube ---------------------------------------------------- */
 .videos { background: var(--surface); border-block: 1px solid var(--line); }
@@ -607,6 +588,9 @@ svg, img { display: block; max-width: 100%; }
 @media (min-width: 62rem) {
   .product-hero { grid-template-columns: 1fr 1.15fr; }
   .features { grid-template-columns: repeat(4, 1fr); }
+  /* Two tablet views on the left, the phone beside them */
+  .shots { grid-template-columns: 1fr 18rem; }
+  .shot--phone { grid-column: 2; grid-row: 1 / span 2; }
   .videos__grid { grid-template-columns: 1.6fr 1fr; }
   .video__consent { min-height: 0; aspect-ratio: 16 / 9; }
 }

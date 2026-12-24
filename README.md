@@ -120,6 +120,7 @@ Required repository secrets:
 - Header and footer are repeated in each page; change them in all six files.
 - The contact form (`site/kontakt/index.php`) needs PHP 8 on makumo.de and sends with `mail()` to `CONTACT_ADDRESS`, which is also the sender, so that mailbox must exist. It stores nothing and sets no cookies. To test it locally without sending mail, start PHP with `-d sendmail_path="tee /tmp/mail.txt"` and read the file.
 - The YouTube player loads only after a click (`site/assets/js/main.js`). Set the 11-character video ID in `data-youtube-id` and optionally a playlist in `data-youtube-playlist`; with an invalid ID the page shows a message and does not contact YouTube.
+- The app screenshots (`site/assets/img/railflow-*.webp`) are made from 1920×1200 captures (phone 900×2000) with `cwebp -q 82 -sharp_yuv -metadata none`, plus a version 1200 px wide (`-resize 1200 0`; phone 640 px only).
 - The RailFlow page and card use the app's HUD dark theme. The colours in `.theme-railflow` (`site/assets/css/style.css`) are copied from `HUD_DARK` in the app repository (`Themes.kt`); update them when the app theme changes.
 - The HEMS page uses the design of the portal. The tokens in `body.theme-hems` are copied from the portal's `tailwind.config.js` (colours) and `assets/style.css` (mesh background); update them when the portal design changes. They apply to the page only, the HEMS card on the main page keeps its neutral look.
 
