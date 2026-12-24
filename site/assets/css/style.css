@@ -404,19 +404,20 @@ img { height: auto; }
   line-height: 1.2;
   letter-spacing: -0.01em;
 }
-/* As in the app: its own emblem, "makumo" light, the product name medium */
-.theme-railflow .product-hero__name { display: flex; align-items: center; gap: 0.75rem; }
-.theme-railflow .product-hero__name img { width: 4.5rem; }
-.theme-railflow .product-hero__name b { font-weight: 500; }
 .product-hero .badge { justify-self: start; }
 
-/* The portal's wordmark: "HEMS" runs from amber through green to cyan */
-.theme-hems .product-hero__name span {
-  background: linear-gradient(to right, var(--accent), var(--hems), var(--cyan));
+/* Wordmarks: the kangaroo is in the header only, the product name carries a gradient.
+   "HEMS" runs from amber through green to cyan as in the portal, "RailFlow" has the
+   colours of its orange kangaroo (logo-railflow.svg). */
+.product-hero__name span {
+  background: var(--wordmark);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
+
+.theme-hems .product-hero__name { --wordmark: linear-gradient(to right, var(--accent), var(--hems), var(--cyan)); }
+.theme-railflow .product-hero__name { --wordmark: linear-gradient(to right, #fdb827, #f39a25, #e2661f); }
 
 /* HEMS: energy flow diagram */
 .flow { width: 100%; max-width: 30rem; margin-inline: auto; }
