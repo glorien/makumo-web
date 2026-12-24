@@ -25,6 +25,7 @@ jobs:
             **/cache/**
             **/logs/**
             **/scripts/**
+            site/**
             **/.DS_Store
             tailwind.config.js
             README.md
