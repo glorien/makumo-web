@@ -1,9 +1,6 @@
 <?php
 declare(strict_types=1);
 
-// Material Symbols icons used by the pages (alphabetical, otherwise Google Fonts rejects the request)
-const ICON_NAMES = 'android,arrow_back,check_circle,content_copy,delete,download,error,group,history,install_mobile,inventory_2,link,lock,logout,mail,person,person_add,schedule,settings,smartphone,tablet_android,verified,wifi';
-
 // Appends the modification time so browsers do not use cached CSS after a deploy
 function asset_url(string $path): string {
     $mtime = @filemtime(__DIR__ . '/..' . $path);
@@ -34,9 +31,7 @@ function render_head(string $title = APP_NAME): void {
     <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
     <link rel="preload" href="/assets/fonts/outfit-light.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="preload" href="/assets/fonts/outfit-regular.ttf" as="font" type="font/ttf" crossorigin>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=<?= ICON_NAMES ?>&display=block" rel="stylesheet">
+    <link rel="stylesheet" href="<?= asset_url('/assets/icons.css') ?>">
     <link rel="stylesheet" href="<?= asset_url('/assets/tailwind.css') ?>">
     <link rel="stylesheet" href="<?= asset_url('/assets/style.css') ?>">
 </head>

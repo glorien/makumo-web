@@ -139,6 +139,16 @@ function register_failed_login(): void {
     file_put_contents($file, json_encode($data), LOCK_EX);
 }
 
+// Deletes the attempt files of all IPs whose window has passed. A file's modification time is
+// its last failed attempt, so once that is outside the window, the file no longer counts.
+function remove_expired_login_attempts(): void {
+    foreach (glob(__DIR__ . '/../cache/login_attempts/*.json') ?: [] as $file) {
+        if (time() - (int) @filemtime($file) >= LOGIN_WINDOW) {
+            @unlink($file);
+        }
+    }
+}
+
 function clear_failed_logins(): void {
     $file = login_attempts_file();
     if (file_exists($file)) {
