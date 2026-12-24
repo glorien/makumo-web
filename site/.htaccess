@@ -9,6 +9,9 @@
 # Hide dotfiles such as the state file of the FTP deployment
 RedirectMatch 404 /\.(?!well-known/)
 
+# Parts of the contact form, never pages of their own
+RedirectMatch 404 ^/kontakt/smtp
+
 # No directory listing
 Options -Indexes
 
