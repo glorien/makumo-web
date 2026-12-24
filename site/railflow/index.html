@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>makumo RailFlow – Modellbahn-Steuerung für Roco Z21 ohne PC</title>
+  <meta name="description" content="makumo RailFlow bringt Blockautomatik, virtuelles Zug-Tracking und Gleisplan-Steuerung für die Roco z21/Z21 auf dein Android-Tablet. Ohne PC, ohne Cloud.">
+  <meta name="theme-color" content="#031427">
+  <link rel="canonical" href="https://www.makumo.de/railflow/">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script src="/assets/js/main.js" defer></script>
+</head>
+<body class="theme-railflow">
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="makumo Startseite">makumo</a>
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="/railflow/" aria-current="page">RailFlow</a></li>
+          <li><a href="/hems/">HEMS</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <!-- Hero -->
+    <section class="wrap product-hero">
+      <div class="product-hero__text">
+        <p class="product-hero__name">makumo RailFlow</p>
+        <h1><span>Deine Anlage.</span> <span>Dein Tablet.</span> <span>Ohne PC.</span></h1>
+        <p class="lead">makumo RailFlow verbindet sich nativ mit deiner Roco z21/Z21 und bringt Blockautomatik, virtuelles Zug-Tracking und Gleisplan-Steuerung auf dein Android-Tablet.</p>
+        <div class="button-row">
+          <!-- PLACEHOLDER: contact address -->
+          <a class="button" href="mailto:kontakt@makumo.de?subject=RailFlow%20Closed%20Beta">Zur Closed Beta / Kontakt</a>
+          <a class="button button--outline" href="#youtube">Auf YouTube ansehen</a>
+        </div>
+      </div>
+
+      <figure class="tablet">
+        <div class="tablet__screen">
+          <!-- PLACEHOLDER: replace the <svg> and the note below with the real screenshot (16:10):
+               <img src="/assets/img/railflow-hero.webp" width="1920" height="1200"
+                    alt="RailFlow auf dem Tablet: Gleisplan mit belegten Blöcken"> -->
+          <svg viewBox="0 0 640 400" aria-hidden="true" focusable="false">
+            <defs>
+              <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+                <circle cx="10" cy="10" r="0.8" fill="#26364a"/>
+              </pattern>
+              <path id="rails" d="M150 90H490A90 90 0 0 1 490 270H150A90 90 0 0 1 150 90ZM170 230H470M130 270C150 270 150 230 170 230M510 270C490 270 490 230 470 230"/>
+            </defs>
+            <rect width="640" height="400" fill="url(#dots)"/>
+            <use class="rail" href="#rails"/>
+            <use class="rail rail--core" href="#rails"/>
+            <path class="track track--free" d="M330 90H490A90 90 0 0 1 580 180"/>
+            <path class="track track--accent" d="M190 230H310"/>
+            <path class="track track--amber" d="M240 270H420"/>
+            <rect class="island" x="16" y="16" width="170" height="30" rx="10"/>
+            <rect class="island" x="504" y="16" width="120" height="30" rx="10"/>
+            <circle cx="34" cy="31" r="4" fill="#10b981"/>
+          </svg>
+          <p class="tablet__note">Screenshot der App folgt</p>
+        </div>
+      </figure>
+    </section>
+
+    <!-- Features -->
+    <section class="section section--ruled" aria-labelledby="funktionen">
+      <div class="wrap">
+        <h2 id="funktionen">Was RailFlow kann</h2>
+        <ul class="features">
+          <li>
+            <svg viewBox="0 0 72 32" aria-hidden="true" focusable="false">
+              <path class="track track--accent" d="M16 16H56"/>
+              <circle class="track" cx="9" cy="16" r="6"/>
+              <circle class="track" cx="63" cy="16" r="6"/>
+            </svg>
+            <h3>Direkte Z21-Anbindung</h3>
+            <p>Ohne Umweg über einen PC oder zusätzliche Server.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 72 32" aria-hidden="true" focusable="false">
+              <path class="track" d="M3 16H17M55 16H69"/>
+              <path class="track track--accent" d="M28 16H44"/>
+            </svg>
+            <h3>Virtuelles Zug-Tracking</h3>
+            <p>Intelligente Blocksteuerung und automatisiertes Einmessen.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 72 32" aria-hidden="true" focusable="false">
+              <path class="track" d="M3 6H69"/>
+              <path class="track track--accent" d="M18 6L38 26H69"/>
+            </svg>
+            <h3>Flexibler Gleisplan-Import</h3>
+            <p>Unterstützung für PDF- und <span class="nowrap">.z21-Dateien</span>.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 72 32" aria-hidden="true" focusable="false">
+              <path class="track track--accent" d="M14 4H58L68 14V18L58 28H14L4 18V14Z"/>
+            </svg>
+            <h3>Offline-First</h3>
+            <p>Volle Kontrolle im eigenen Heimnetz, keine Cloud-Abhängigkeit.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- YouTube: two-click solution, see /assets/js/main.js -->
+    <section class="section videos" id="youtube" aria-labelledby="youtube-titel">
+      <div class="wrap">
+        <h2 id="youtube-titel">RailFlow in der Praxis&nbsp;– Tutorials &amp; Updates</h2>
+        <div class="videos__grid">
+          <!-- Featured video; the player continues with the rest of the playlist -->
+          <div class="video" data-youtube-id="8FrExCV7wPg" data-youtube-playlist="PLCaDXN_EF7xU" data-youtube-title="Folge 1: Z21-Import – Gleisplan &amp; Loks übernehmen">
+            <!-- Optional preview image, stored locally (never hotlink it from YouTube):
+                 <img class="video__thumb" src="/assets/img/yt-thumbnail.webp" width="1280" height="720" alt=""> -->
+            <div class="video__consent">
+              <h3>Folge&nbsp;1: <span class="nowrap">Z21-Import</span><br>Gleisplan &amp;&nbsp;Loks übernehmen</h3>
+              <div class="video__play">
+                <button class="button" type="button" data-youtube-load><span aria-hidden="true">▶</span> Video laden (YouTube)</button>
+              </div>
+              <p>Erst beim Klick wird eine Verbindung zu YouTube (Google) aufgebaut. Dabei wird unter anderem deine IP-Adresse übertragen. Mehr dazu im <a href="/datenschutz/#youtube">Datenschutz</a>.</p>
+              <p class="video__status" role="status" data-youtube-status></p>
+              <noscript><p>Zum Abspielen wird JavaScript benötigt. Alle Videos findest du auch direkt auf dem YouTube-Kanal.</p></noscript>
+            </div>
+          </div>
+
+          <div class="videos__text">
+            <p>Auf dem Kanal zeige ich dir die Einrichtung, Praxis-Tests und Updates aus der laufenden Entwicklung.</p>
+            <div class="button-row">
+              <a class="button" href="https://www.youtube.com/@MyGLORIEN" target="_blank" rel="noopener noreferrer">YouTube-Kanal abonnieren <span aria-hidden="true">↗</span></a>
+              <a class="button button--outline" href="https://www.youtube.com/playlist?list=PLCaDXN_EF7xU" target="_blank" rel="noopener noreferrer">Zur Playlist <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compatibility -->
+    <section class="section" aria-labelledby="technik">
+      <div class="wrap">
+        <h2 id="technik">Technik &amp; Kompatibilität</h2>
+        <dl class="specs">
+          <div>
+            <dt>Zentrale</dt>
+            <dd>Roco z21 / Z21</dd>
+          </div>
+          <div>
+            <dt>Plattform</dt>
+            <dd>Android-Tablet</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd>Closed Beta in Vorbereitung / Bald im Google Play Store</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 makumo</p>
+      <nav aria-label="Rechtliches">
+        <ul>
+          <li><a href="/impressum/">Impressum</a></li>
+          <li><a href="/datenschutz/">Datenschutz</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
