@@ -130,7 +130,7 @@ function error_text(array $errors, string $field): string {
       <a class="back-link" href="/"><span aria-hidden="true">←</span> Zur Startseite</a>
       <h1>Kontakt</h1>
 <?php if ($sent): ?>
-      <p class="notice notice--ok" role="status">Danke, deine Nachricht ist gesendet. Die Antwort kommt per E-Mail.</p>
+      <p class="notice notice--ok" role="status">Danke, deine Nachricht wurde gesendet. Die Antwort kommt per E-Mail.</p>
 <?php else: ?>
 <?php if ($failure !== ''): ?>
       <p class="notice" role="alert"><?= e($failure) ?> <a href="mailto:<?= CONTACT_ADDRESS ?>"><?= CONTACT_ADDRESS ?></a>.</p>
