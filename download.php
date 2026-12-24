@@ -3,6 +3,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/layout.php';
 require_once __DIR__ . '/includes/github.php';
+require_once __DIR__ . '/includes/download_log.php';
 
 require_login();
 
@@ -23,24 +24,6 @@ function render_download_error(int $status, string $message): void {
     <?php
     render_footer();
     exit;
-}
-
-function log_download(array $asset): void {
-    $log_dir = __DIR__ . '/logs';
-    if (!is_dir($log_dir)) {
-        mkdir($log_dir, 0750, true);
-    }
-
-    $user = current_user();
-    $line = implode("\t", [
-        date('c'),
-        $user['email'] ?? '-',
-        $asset['tag'],
-        $asset['name'],
-        $_SERVER['REMOTE_ADDR'] ?? '-',
-    ]) . PHP_EOL;
-
-    file_put_contents($log_dir . '/downloads.log', $line, FILE_APPEND | LOCK_EX);
 }
 
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);

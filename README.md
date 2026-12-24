@@ -6,13 +6,13 @@ A small PHP portal with login where signed-in users can download the Android APK
 
 - **Login** uses sessions and bcrypt password hashes. There is no database: fixed users live in `config/users.php` (uploaded by hand), invited users in `config/users.json` (written by the portal).
 - **User management:** Admins (users in `config/users.php` with `'admin' => true`) see a "Nutzer" button that opens `admin.php`. There they invite a user by name and email. The portal shows a one-time link (`/invite?t=…`, valid for 48 hours) that the admin sends on themselves, e.g. by messenger; no email is sent. The invitee sets their own password via the link and is signed in. Only a SHA-256 hash of the token is stored. "Neuer Link" issues a fresh link for an invited user (expired invitation or forgotten password; the old password keeps working until the new one is set). "Löschen" removes an invited user and ends their open sessions. Fixed users from `config/users.php` cannot be changed on this page, and admin rights can only come from that file.
-- **Login protection:** CSRF tokens on login and logout (logout is POST only). After 5 failed attempts from one IP, login is blocked for 15 minutes (`cache/login_attempts/`).
+- **Login protection:** CSRF tokens on login and logout (logout is POST only). After 5 failed attempts from one IP, login is blocked for 15 minutes (`cache/login_attempts/`, one file per hashed IP). Opening the login page deletes the files of all IPs whose 15 minutes have passed.
 - **Releases** are fetched from the GitHub API (`/repos/{owner}/{repo}/releases`). Only published releases (no drafts) with at least one `.apk` asset are shown, along with the first 5 lines of the changelog and the GitHub download count.
 - **Cache:** The API response is stored in `cache/releases-v3.json` for 5 minutes. If the API fails, the expired cache is used instead.
 - **Clean URLs:** Pages are addressed without extension (`/login`, `/downloads`, `/admin`, …). `.htaccess` maps them to the PHP files via mod_rewrite and answers old URLs with extension (`/login.php`, `/index.php`) with a 301 to the clean form; POST requests to old URLs are served directly instead, since a redirect would drop the form data.
 - **Downloads** go through `download.php`, which works with private repositories: it checks the login, accepts only assets from the release list, requests a short-lived signed URL from GitHub and redirects the browser there. The token never leaves the server and APK traffic does not pass through the web space.
-- **Download log:** Every download is appended to `logs/downloads.log` (tab-separated: time, user email, tag, file name, IP).
-- **UI:** Design system "Luminous Flux" from the app repository (violet canvas, amber for the server app, cyan for the client app), Tailwind (prebuilt `assets/tailwind.css`), Material Symbols icons (Google Fonts), German language. Text uses the app's "Outfit" type theme: the same static Outfit cuts (Light, Regular, Medium) are self-hosted in `assets/fonts/`, and the Tailwind weight scale is mapped like the app (`bold`/`semibold` → 500, `medium` → 400). Assets whose file name contains `server` or `client` get the matching app card.
+- **Download log:** Every download is appended to `logs/downloads.log` (tab-separated: time, user email, tag, file name, IP). In entries older than 90 days (`DOWNLOAD_LOG_RETENTION_DAYS` in `includes/download_log.php`), email and IP are replaced with `-`. The lines themselves stay, so the download counts do not change. This runs at most once a day, triggered by a download or by opening the download page; `logs/downloads.lock` holds the date of the last run.
+- **UI:** Design system "Luminous Flux" from the app repository (violet canvas, amber for the server app, cyan for the client app), Tailwind (prebuilt `assets/tailwind.css`), Material Symbols icons (self-hosted, see [Updating the icon font](#updating-the-icon-font)), German language. The pages load nothing from third-party servers, so visitors' IP addresses are not passed on. Text uses the app's "Outfit" type theme: the same static Outfit cuts (Light, Regular, Medium) are self-hosted in `assets/fonts/`, and the Tailwind weight scale is mapped like the app (`bold`/`semibold` → 500, `medium` → 400). Assets whose file name contains `server` or `client` get the matching app card.
 
 ## Structure
 
@@ -27,10 +27,13 @@ A small PHP portal with login where signed-in users can download the Android APK
 | `includes/auth.php` | Session handling, login, logout, admin check |
 | `includes/users.php` | User store (`config/users.php` + `config/users.json`), invitation tokens |
 | `includes/github.php` | GitHub API requests, cache, signed download URLs, formatting |
+| `includes/download_log.php` | Download log: append entries, anonymise old ones |
 | `includes/layout.php` | HTML head, navigation, footer |
 | `assets/tailwind.css` | Prebuilt Tailwind CSS (generated, do not edit) |
 | `assets/style.css` | Additional styles |
+| `assets/icons.css` | Icon font definition |
 | `assets/fonts/outfit-*.ttf` | Outfit font, copied from the app repository's `ui-shared/src/main/res/font/` (SIL Open Font License 1.1) |
+| `assets/fonts/material-symbols-outlined.woff2` | [Material Symbols](https://github.com/google/material-design-icons) Outlined by Google, subset from Google Fonts with only the icons used here (Apache License 2.0) |
 | `assets/logo*.svg` | Kangaroo logos (brand, server, client), copied from the app repository's `docs/assets/` |
 | `tailwind.config.js`, `assets/tailwind.input.css` | Tailwind build input |
 | `config/*.php.example` | Configuration templates |
@@ -77,6 +80,20 @@ Tailwind classes are compiled into `assets/tailwind.css`, which is committed so 
 ```bash
 npx tailwindcss@3.4.17 -i assets/tailwind.input.css -o assets/tailwind.css --minify
 ```
+
+## Updating the icon font
+
+`assets/fonts/material-symbols-outlined.woff2` contains only these icons; any other name shows up as plain text:
+
+`android, arrow_back, check_circle, content_copy, delete, download, error, group, history, install_mobile, inventory_2, link, lock, logout, mail, person, person_add, schedule, settings, smartphone, tablet_android, verified, wifi`
+
+To add one, extend the list and open this URL with all names, comma-separated without spaces and in alphabetical order (otherwise Google Fonts rejects the request):
+
+```
+https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=android,arrow_back,…
+```
+
+Download the WOFF2 file named in the returned CSS, replace the font file with it and raise `?v=` in `assets/icons.css`.
 
 ## Deployment
 

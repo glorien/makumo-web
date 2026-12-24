@@ -4,6 +4,7 @@ require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/layout.php';
 
 start_session();
+remove_expired_login_attempts();
 
 if (!empty($_SESSION['user_id'])) {
     header('Location: /downloads');

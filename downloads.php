@@ -3,8 +3,10 @@ declare(strict_types=1);
 require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/layout.php';
 require_once __DIR__ . '/includes/github.php';
+require_once __DIR__ . '/includes/download_log.php';
 
 require_login();
+anonymise_old_downloads(); // also here, so it does not depend on new downloads
 
 $result   = fetch_releases();
 $releases = $result['releases'];
