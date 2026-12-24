@@ -13,3 +13,22 @@ RedirectMatch 404 /\.(?!well-known/)
 Options -Indexes
 
 AddDefaultCharset UTF-8
+
+# Browsers ask for changes on every visit (unchanged files answer 304). Without this
+# they combine a new page with an old stylesheet after a deployment.
+<IfModule mod_headers.c>
+    <FilesMatch "\.(html|css|js|svg)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+    <FilesMatch "\.ttf$">
+        Header set Cache-Control "public, max-age=31536000"
+    </FilesMatch>
+</IfModule>
+
+# Compression halves the font files
+AddType font/ttf .ttf
+<IfModule mod_deflate.c>
+    <IfModule mod_filter.c>
+        AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript image/svg+xml font/ttf
+    </IfModule>
+</IfModule>
