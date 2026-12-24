@@ -4,7 +4,9 @@ declare(strict_types=1);
 // Contact form: mails the message to CONTACT_ADDRESS and stores nothing on the server.
 // Sets no cookies. Spam protection: a hidden trap field and a minimum time to fill in the form.
 
-const CONTACT_ADDRESS   = 'kontakt@makumo.de'; // recipient and sender; the mailbox must exist
+const CONTACT_ADDRESS   = 'kontakt@makumo.de'; // recipient; the mailbox must exist
+// Not the recipient: the host accepted such messages but never delivered them
+const SENDER_ADDRESS    = 'formular@makumo.de';
 const MIN_SECONDS       = 3;
 const MAX_NAME_BYTES    = 200;
 const MAX_MESSAGE_BYTES = 20000;
@@ -28,13 +30,12 @@ function send_message(string $name, string $email, string $message): bool {
         '=?UTF-8?B?' . base64_encode('Nachricht über makumo.de') . '?=',
         chunk_split(base64_encode($body)),
         [
-            'From'                      => 'makumo.de <' . CONTACT_ADDRESS . '>',
+            'From'                      => 'makumo.de <' . SENDER_ADDRESS . '>',
             'Reply-To'                  => $email,
             'MIME-Version'              => '1.0',
             'Content-Type'              => 'text/plain; charset=UTF-8',
             'Content-Transfer-Encoding' => 'base64',
-        ],
-        '-f' . CONTACT_ADDRESS
+        ]
     );
 }
 
