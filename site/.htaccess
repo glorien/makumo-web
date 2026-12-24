@@ -1,0 +1,15 @@
+# One address for the website, always encrypted: the contact form sends personal data
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTPS} !=on [OR]
+    RewriteCond %{HTTP_HOST} ^makumo\.de$ [NC]
+    RewriteRule ^ https://www.makumo.de%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+# Hide dotfiles such as the state file of the FTP deployment
+RedirectMatch 404 /\.(?!well-known/)
+
+# No directory listing
+Options -Indexes
+
+AddDefaultCharset UTF-8
