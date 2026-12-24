@@ -55,16 +55,20 @@ jobs:
           exclude: |
             **/.DS_Store
 
-      - name: Check the live website
+      - name: Check the uploaded website
         if: steps.target.outputs.ready && !inputs.dry-run
+        env:
+          # The new website runs here until makumo.de itself points to the folder.
+          # At the launch: https://www.makumo.de
+          SITE_URL: https://test.makumo.de
         run: |
           fail() { echo "::error::$1"; exit 1; }
           get() { curl -sSf --max-time 20 "$1"; }
 
-          get https://www.makumo.de/ | grep -q 'Smarte Apps für Technik-Macher' \
-            || fail "www.makumo.de does not show the website. Does the domain point to SITE_FTP_SERVER_DIR?"
-          get https://www.makumo.de/kontakt/ | grep -q '<textarea id="nachricht"' \
-            || fail "The contact form does not work. Is PHP 8 set for makumo.de?"
+          get "$SITE_URL/" | grep -q 'Smarte Apps für Technik-Macher' \
+            || fail "$SITE_URL does not show the website. Does it point to SITE_FTP_SERVER_DIR?"
+          get "$SITE_URL/kontakt/" | grep -q '<textarea id="nachricht"' \
+            || fail "The contact form does not work. Is PHP 8 set for $SITE_URL?"
           # Follows all hops: the host's own HTTPS redirect may come first
-          [ "$(curl -sL --max-time 20 -o /dev/null -w '%{url_effective}' http://makumo.de/)" = "https://www.makumo.de/" ] \
-            || fail "http://makumo.de/ does not lead to https://www.makumo.de/."
+          [ "$(curl -sL --max-time 20 -o /dev/null -w '%{url_effective}' "${SITE_URL/https:/http:}/")" = "$SITE_URL/" ] \
+            || fail "The unencrypted address does not lead to $SITE_URL/."
