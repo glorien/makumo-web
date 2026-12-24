@@ -65,5 +65,6 @@ jobs:
             || fail "www.makumo.de does not show the website. Does the domain point to SITE_FTP_SERVER_DIR?"
           get https://www.makumo.de/kontakt/ | grep -q '<textarea id="nachricht"' \
             || fail "The contact form does not work. Is PHP 8 set for makumo.de?"
-          [ "$(curl -s --max-time 20 -o /dev/null -w '%{redirect_url}' http://makumo.de/)" = "https://www.makumo.de/" ] \
-            || fail "http://makumo.de/ does not redirect to https://www.makumo.de/."
+          # Follows all hops: the host's own HTTPS redirect may come first
+          [ "$(curl -sL --max-time 20 -o /dev/null -w '%{url_effective}' http://makumo.de/)" = "https://www.makumo.de/" ] \
+            || fail "http://makumo.de/ does not lead to https://www.makumo.de/."
