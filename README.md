@@ -107,13 +107,15 @@ Required repository secrets:
 | `FTP_HOST` | FTP server |
 | `FTP_USER` | FTP user |
 | `FTP_PASSWORD` | FTP password |
-| `FTP_SERVER_DIR` | Target directory on the server (with trailing `/`) |
+| `FTP_SERVER_DIR` | Target directory of the portal on the server (with trailing `/`) |
+| `SITE_FTP_SERVER_DIR` | Target directory of makumo.de (with trailing `/`), see [Website makumo.de](#website-makumode) |
 
 ## Website makumo.de
 
 `site/` holds the static website of the umbrella brand makumo: plain HTML, one stylesheet, a few lines of JavaScript, no build step. Only the contact form uses PHP. It lives in its own folder because the repository root is the web root of the portal, where an `index.html` could take precedence over `index.php`.
 
-- The **contents of `site/`** must become the web root of makumo.de; links are root-relative (`/railflow/`, `/assets/…`). The portal workflow does not deploy this folder, so upload it by hand for now.
+- The **contents of `site/`** must become the web root of makumo.de; links are root-relative (`/railflow/`, `/assets/…`).
+- Deployment: every push to `main` that changes `site/` uploads it via FTPS (`.github/workflows/deploy-site.yml`), with the FTP account of the portal and the target directory from `SITE_FTP_SERVER_DIR`. Without that secret nothing is uploaded. Afterwards the workflow checks the main page, the contact form and the redirect to `https://www.makumo.de/` (`site/.htaccess`). Started by hand, it only lists the changes unless "dry-run" is unticked.
 - Pages: `/` (main page with both product cards), `/railflow/` and `/hems/` (product pages), `/kontakt/` (contact form), `/impressum/` and `/datenschutz/` (legal pages).
 - Header and footer are repeated in each page; change them in all six files.
 - The contact form (`site/kontakt/index.php`) needs PHP 8 on makumo.de and sends with `mail()` to `CONTACT_ADDRESS`, which is also the sender, so that mailbox must exist. It stores nothing and sets no cookies. To test it locally without sending mail, start PHP with `-d sendmail_path="tee /tmp/mail.txt"` and read the file.

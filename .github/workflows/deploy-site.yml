@@ -1,0 +1,69 @@
+name: Deploy website
+
+# Uploads site/ to the web root of makumo.de. The portal has its own workflow (deploy.yml).
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - '.github/workflows/deploy-site.yml'
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Only list the changes, upload nothing
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency: deploy-site
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SERVER_DIR: ${{ secrets.SITE_FTP_SERVER_DIR }}
+    steps:
+      # Without a target the action would upload to the top folder of the FTP account
+      - name: Check the target directory
+        id: target
+        run: |
+          if [ -z "$SERVER_DIR" ]; then
+            echo "::warning::Secret SITE_FTP_SERVER_DIR is not set, nothing was uploaded."
+          elif [[ "$SERVER_DIR" != ?*/ ]]; then
+            echo "::error::SITE_FTP_SERVER_DIR must name a folder and end with a slash."
+            exit 1
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.target.outputs.ready
+
+      - name: Deploy via FTPS
+        if: steps.target.outputs.ready
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server:     ${{ secrets.FTP_HOST }}
+          username:   ${{ secrets.FTP_USER }}
+          password:   ${{ secrets.FTP_PASSWORD }}
+          protocol:   ftps
+          local-dir:  ./site/
+          server-dir: ${{ env.SERVER_DIR }}
+          dry-run:    ${{ inputs.dry-run || false }}
+          exclude: |
+            **/.DS_Store
+
+      - name: Check the live website
+        if: steps.target.outputs.ready && !inputs.dry-run
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+          get() { curl -sSf --max-time 20 "$1"; }
+
+          get https://www.makumo.de/ | grep -q 'Smarte Apps für Technik-Macher' \
+            || fail "www.makumo.de does not show the website. Does the domain point to SITE_FTP_SERVER_DIR?"
+          get https://www.makumo.de/kontakt/ | grep -q '<textarea id="nachricht"' \
+            || fail "The contact form does not work. Is PHP 8 set for makumo.de?"
+          [ "$(curl -s --max-time 20 -o /dev/null -w '%{redirect_url}' http://makumo.de/)" = "https://www.makumo.de/" ] \
+            || fail "http://makumo.de/ does not redirect to https://www.makumo.de/."
