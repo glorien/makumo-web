@@ -109,6 +109,7 @@ Required repository secrets:
 | `FTP_PASSWORD` | FTP password |
 | `FTP_SERVER_DIR` | Target directory of the portal on the server (with trailing `/`) |
 | `SITE_FTP_SERVER_DIR` | Target directory of makumo.de (with trailing `/`), see [Website makumo.de](#website-makumode) |
+| `SITE_SMTP_USER`, `SITE_SMTP_PASSWORD` | Login of the mailbox `formular@makumo.de`, which sends the messages of the contact form |
 
 ## Website makumo.de
 
@@ -118,7 +119,7 @@ Required repository secrets:
 - Deployment: every push to `main` that changes `site/` uploads it via FTPS (`.github/workflows/deploy-site.yml`), with the FTP account of the portal and the target directory from `SITE_FTP_SERVER_DIR`. Without that secret nothing is uploaded. Afterwards the workflow checks the main page, the contact form and the HTTPS redirect at `SITE_URL`. That is `https://test.makumo.de` until the launch; then set it to `https://www.makumo.de` and point makumo.de to the same folder with PHP 8. `site/.htaccess` redirects makumo.de to `https://www.makumo.de/`. Started by hand, it only lists the changes unless "dry-run" is unticked.
 - Pages: `/` (main page with both product cards), `/railflow/` and `/hems/` (product pages), `/kontakt/` (contact form), `/impressum/` and `/datenschutz/` (legal pages).
 - Header and footer are repeated in each page; change them in all six files.
-- The contact form (`site/kontakt/index.php`) needs PHP 8 on makumo.de and sends with `mail()` to `CONTACT_ADDRESS`, whose mailbox must exist. The sender is `SENDER_ADDRESS`; the visitor's address goes into Reply-To. It stores nothing and sets no cookies. To test it locally without sending mail, start PHP with `-d sendmail_path="tee /tmp/mail.txt"` and read the file.
+- The contact form (`site/kontakt/index.php`) needs PHP 8 on makumo.de and sends to `CONTACT_ADDRESS` over SMTP (`smtp.php`), logged in to the mailbox `SENDER_ADDRESS`; the visitor's address goes into Reply-To. PHP's `mail()` does not work here: the host accepted the messages but never delivered them. The workflow writes the login from the secrets to `site/kontakt/smtp-config.php`, which is not in the repository and not served. It stores nothing and sets no cookies. To test it locally, let that file return `['server' => 'tcp://localhost:2525', 'user' => 'x', 'password' => 'x']` and run a test mail server there.
 - The YouTube player loads only after a click (`site/assets/js/main.js`). Set the 11-character video ID in `data-youtube-id` and optionally a playlist in `data-youtube-playlist`; with an invalid ID the page shows a message and does not contact YouTube.
 - Logo and type follow the portal and the apps: kangaroo (`logo.svg`, a copy of `assets/logo.svg`) with "makumo" in Outfit Light, headlines light, nothing heavier than 500. The fonts in `site/assets/fonts/` are copies of `assets/fonts/outfit-*.ttf` with their licence. The kangaroo appears once per page, in the header; the product pages show their name as text below it. On the RailFlow page it is orange (`logo-railflow.svg`, `logo.svg` with the colours of the app's emblem).
 - `.htaccess` makes browsers check HTML, CSS and JS for changes on every visit, so a new page is never shown with an old stylesheet.

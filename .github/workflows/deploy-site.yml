@@ -41,6 +41,28 @@ jobs:
       - uses: actions/checkout@v4
         if: steps.target.outputs.ready
 
+      # Login of the mailbox that sends the contact form's messages. Without it the form
+      # tells visitors to write an e-mail instead.
+      - name: Write the mail login for the contact form
+        if: steps.target.outputs.ready
+        env:
+          SMTP_USER: ${{ secrets.SITE_SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SITE_SMTP_PASSWORD }}
+        run: |
+          if [ -z "$SMTP_USER" ] || [ -z "$SMTP_PASSWORD" ]; then
+            echo "::warning::SITE_SMTP_USER or SITE_SMTP_PASSWORD is not set, the contact form cannot send."
+            exit 0
+          fi
+          # shellcheck disable=SC2016 # the dollar signs belong to PHP
+          php -r '
+            $config = [
+              "server"   => "ssl://w00da819.kasserver.com:465",
+              "user"     => getenv("SMTP_USER"),
+              "password" => getenv("SMTP_PASSWORD"),
+            ];
+            file_put_contents("site/kontakt/smtp-config.php", "<?php\nreturn " . var_export($config, true) . ";\n");
+          '
+
       - name: Deploy via FTPS
         if: steps.target.outputs.ready
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5

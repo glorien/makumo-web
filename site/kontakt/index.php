@@ -4,9 +4,10 @@ declare(strict_types=1);
 // Contact form: mails the message to CONTACT_ADDRESS and stores nothing on the server.
 // Sets no cookies. Spam protection: a hidden trap field and a minimum time to fill in the form.
 
+require __DIR__ . '/smtp.php';
+
 const CONTACT_ADDRESS   = 'kontakt@makumo.de'; // recipient; the mailbox must exist
-// Not the recipient: the host accepted such messages but never delivered them
-const SENDER_ADDRESS    = 'formular@makumo.de';
+const SENDER_ADDRESS    = 'formular@makumo.de'; // its mailbox sends the message, see smtp.php
 const MIN_SECONDS       = 3;
 const MAX_NAME_BYTES    = 200;
 const MAX_MESSAGE_BYTES = 20000;
@@ -25,18 +26,31 @@ function send_message(string $name, string $email, string $message): bool {
     $body = "Name: $name\nE-Mail: $email\n\n$message\n";
 
     // The visitor's address goes into Reply-To only: as From it would fail SPF checks
-    return @mail(
-        CONTACT_ADDRESS,
-        '=?UTF-8?B?' . base64_encode('Nachricht über makumo.de') . '?=',
-        chunk_split(base64_encode($body)),
-        [
-            'From'                      => 'makumo.de <' . SENDER_ADDRESS . '>',
-            'Reply-To'                  => $email,
-            'MIME-Version'              => '1.0',
-            'Content-Type'              => 'text/plain; charset=UTF-8',
-            'Content-Transfer-Encoding' => 'base64',
-        ]
-    );
+    $headers = [
+        'Date: ' . date(DATE_RFC2822),
+        'Message-ID: <' . bin2hex(random_bytes(16)) . '@makumo.de>',
+        'From: makumo.de <' . SENDER_ADDRESS . '>',
+        'To: ' . CONTACT_ADDRESS,
+        'Reply-To: ' . $email,
+        'Subject: =?UTF-8?B?' . base64_encode('Nachricht über makumo.de') . '?=',
+        'MIME-Version: 1.0',
+        'Content-Type: text/plain; charset=UTF-8',
+        'Content-Transfer-Encoding: base64',
+    ];
+
+    try {
+        // Written by the deployment, not in the repository
+        $config = @include __DIR__ . '/smtp-config.php';
+        if (!is_array($config)) {
+            throw new RuntimeException('smtp-config.php is missing');
+        }
+        smtp_send($config, SENDER_ADDRESS, CONTACT_ADDRESS,
+            implode("\r\n", $headers) . "\r\n\r\n" . chunk_split(base64_encode($body)));
+        return true;
+    } catch (RuntimeException $e) {
+        error_log('Contact form: ' . $e->getMessage());
+        return false;
+    }
 }
 
 header('Cache-Control: no-store');
