@@ -94,11 +94,12 @@ Required repository secrets:
 
 ## Website makumo.de
 
-`site/` holds the static website of the umbrella brand makumo: plain HTML, one stylesheet, a few lines of JavaScript, no build step. It lives in its own folder because the repository root is the web root of the portal, where an `index.html` could take precedence over `index.php`.
+`site/` holds the static website of the umbrella brand makumo: plain HTML, one stylesheet, a few lines of JavaScript, no build step. Only the contact form uses PHP. It lives in its own folder because the repository root is the web root of the portal, where an `index.html` could take precedence over `index.php`.
 
 - The **contents of `site/`** must become the web root of makumo.de; links are root-relative (`/railflow/`, `/assets/…`). The portal workflow does not deploy this folder, so upload it by hand for now.
-- Pages: `/` (main page with both product cards), `/railflow/` and `/hems/` (product pages), `/impressum/` and `/datenschutz/` (legal pages).
-- Header and footer are repeated in each page; change them in all five files.
+- Pages: `/` (main page with both product cards), `/railflow/` and `/hems/` (product pages), `/kontakt/` (contact form), `/impressum/` and `/datenschutz/` (legal pages).
+- Header and footer are repeated in each page; change them in all six files.
+- The contact form (`site/kontakt/index.php`) needs PHP 8 on makumo.de and sends with `mail()` to `CONTACT_ADDRESS`, which is also the sender, so that mailbox must exist. It stores nothing and sets no cookies. To test it locally without sending mail, start PHP with `-d sendmail_path="tee /tmp/mail.txt"` and read the file.
 - The YouTube player loads only after a click (`site/assets/js/main.js`). Set the 11-character video ID in `data-youtube-id` and optionally a playlist in `data-youtube-playlist`; with an invalid ID the page shows a message and does not contact YouTube.
 - The RailFlow page and card use the app's HUD dark theme. The colours in `.theme-railflow` (`site/assets/css/style.css`) are copied from `HUD_DARK` in the app repository (`Themes.kt`); update them when the app theme changes.
 - The HEMS page uses the design of the portal. The tokens in `body.theme-hems` are copied from the portal's `tailwind.config.js` (colours) and `assets/style.css` (mesh background); update them when the portal design changes. They apply to the page only, the HEMS card on the main page keeps its neutral look.
